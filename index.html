@@ -1,200 +1,80 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한국 근대시 정서 분석 대시보드</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
 
-body {
-  font-family: 'Pretendard', -apple-system, sans-serif;
-  background-color: #0F172A;
-  color: #E2E8F0;
-  line-height: 1.7;
-}
+  <header class="navbar">
+    <div class="nav-brand">한국 근대시 정서 분석 스튜디오</div>
+    <div class="nav-info">감성컴퓨팅 과제2</div>
+  </header>
 
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background-color: #1E293B;
-  border-bottom: 1px solid #334155;
-}
+  <main class="dashboard-container">
 
-.nav-brand {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #38BDF8;
-}
+    <section class="control-panel">
+      <div class="panel-header">시 선택 (15편)</div>
+      <select id="poem-select" class="select-box"></select>
 
-.nav-info {
-  font-size: 0.875rem;
-  color: #94A3B8;
-}
+      <div class="custom-input-box">
+        <div class="panel-header">사용자 시 직접 분석</div>
+        <input type="text" id="custom-title" placeholder="제목 입력" class="input-text">
+        <textarea id="custom-text" placeholder="시 본문을 입력하세요..." rows="4" class="input-textarea"></textarea>
+        <button id="btn-analyze" class="btn-submit">실시간 분석 실행</button>
+      </div>
+    </section>
 
-.dashboard-container {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 1.5rem;
-  max-width: 1400px;
-  margin: 1.5rem auto;
-  padding: 0 1.5rem;
-}
+    <section class="main-workspace">
 
-.card {
-  background-color: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 1.25rem;
-  margin-bottom: 1.5rem;
-}
+      <div class="workspace-grid">
+        <article class="card">
+          <div class="card-header">
+            <h2 id="poem-title">작품 제목</h2>
+            <span id="poem-meta" class="sub-text">시인 · 발표연도</span>
+          </div>
+          <div id="poem-body" class="poem-text-area"></div>
+        </article>
 
-.panel-header {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  color: #F8FAFC;
-}
+        <article class="card">
+          <div class="card-header">정서 분석 결과</div>
+          <div id="dominant-emotion" class="highlight-badge"></div>
+          <div id="emotion-ratios" class="ratio-container"></div>
+          <div class="interpretation-area">
+            <div class="label-title">문학적 해석</div>
+            <p id="poem-interp" class="interp-text"></p>
+          </div>
+        </article>
+      </div>
 
-.select-box {
-  width: 100%;
-  padding: 0.625rem;
-  background-color: #0F172A;
-  border: 1px solid #475569;
-  border-radius: 6px;
-  color: #F8FAFC;
-  font-size: 0.875rem;
-  margin-bottom: 1rem;
-}
+      <div class="workspace-grid">
+        <article class="card">
+          <div class="card-header">감정 프로필 레이더</div>
+          <div class="chart-wrapper">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </article>
 
-.input-text {
-  width: 100%;
-  padding: 0.625rem;
-  background-color: #0F172A;
-  border: 1px solid #475569;
-  border-radius: 6px;
-  color: #F8FAFC;
-  font-size: 0.875rem;
-  margin-bottom: 1rem;
-}
+        <article class="card">
+          <div class="card-header">행별 감정 빈도 흐름</div>
+          <div class="chart-wrapper">
+            <canvas id="flowChart"></canvas>
+          </div>
+        </article>
+      </div>
 
-.input-textarea {
-  width: 100%;
-  padding: 0.625rem;
-  background-color: #0F172A;
-  border: 1px solid #475569;
-  border-radius: 6px;
-  color: #F8FAFC;
-  font-size: 0.875rem;
-  margin-bottom: 1rem;
-}
+      <article class="card">
+        <div class="card-header">유사 정서 추천 작품</div>
+        <div id="recommendations" class="rec-list-grid"></div>
+      </article>
 
-.btn-submit {
-  width: 100%;
-  padding: 0.75rem;
-  background-color: #0284C7;
-  color: #FFFFFF;
-  border: none;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-}
+    </section>
 
-.btn-submit:hover {
-  background-color: #0369A1;
-}
+  </main>
 
-.workspace-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-}
-
-.card-header {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #38BDF8;
-  margin-bottom: 0.75rem;
-  border-bottom: 1px solid #334155;
-  padding-bottom: 0.5rem;
-}
-
-.sub-text {
-  font-size: 0.85rem;
-  color: #94A3B8;
-  font-weight: 400;
-  margin-left: 0.5rem;
-}
-
-.poem-text-area {
-  white-space: pre-line;
-  font-size: 1rem;
-  color: #F1F5F9;
-  line-height: 1.9;
-  margin-top: 0.5rem;
-}
-
-.highlight-badge {
-  padding: 0.75rem;
-  background-color: #0F172A;
-  border-radius: 6px;
-  font-weight: 700;
-  text-align: center;
-  margin-bottom: 1rem;
-}
-
-.ratio-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  margin-bottom: 1rem;
-}
-
-.label-title {
-  font-weight: 600;
-  color: #CBD5E1;
-  margin-bottom: 0.25rem;
-}
-
-.interp-text {
-  font-size: 0.875rem;
-  color: #94A3B8;
-}
-
-.chart-wrapper {
-  position: relative;
-  height: 260px;
-}
-
-.rec-list-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-
-.rec-item {
-  padding: 0.75rem;
-  background-color: #0F172A;
-  border: 1px solid #334155;
-  border-radius: 6px;
-  cursor: pointer;
-  text-align: center;
-}
-
-.rec-item:hover {
-  border-color: #38BDF8;
-}
-
-@media (max-width: 768px) {
-  .dashboard-container {
-    grid-template-columns: 1fr;
-  }
-
-  .workspace-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .rec-list-grid {
-    grid-template-columns: 1fr;
-  }
-}
+  <script src="app.js"></script>
+</body>
+</html>
