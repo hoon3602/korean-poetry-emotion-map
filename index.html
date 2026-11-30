@@ -3,9 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="dashboard">
-  <meta name="design-style" content="aurora">
-  <title>한국 현대시 정서 지도 — 어휘 기반 다차원 감정 분석 대시보드</title>
+  <title>한국 현대시 정서 지도 — 감성컴퓨팅 과제</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,21 +15,19 @@
     :root {
       color-scheme: dark;
 
-      /* Aurora Mineral-Slate Surfaces */
+      /* 배경 및 카드 색상 */
       --background: #0c1214;
       --surface-container-low: #111a1e;
       --surface-container: #152024;
       --surface-container-high: #1c2a30;
 
-      /* Text */
+      /* 텍스트 및 테두리 */
       --on-surface: #edf3f5;
       --on-surface-variant: #94a8b0;
-
-      /* Borders */
       --outline: #38515c;
       --outline-variant: #213138;
 
-      /* Accents */
+      /* 포인트 컬러 */
       --primary: #63c7d6;
       --on-primary: #081214;
       --primary-container: #163840;
@@ -41,19 +37,17 @@
       --error: #f27474;
       --on-error: #1a0606;
 
-      /* Semantic */
       --positive: #87d69b;
       --warning: #e8b954;
       --focus: #63c7d6;
 
-      /* Data Series */
       --data-1: #63c7d6;
       --data-2: #87d69b;
       --data-3: #e8b954;
       --data-4: #f08c70;
       --data-context: #415861;
 
-      /* 8 Emotion Category Tokens */
+      /* 8대 감정 컬러 */
       --emo-sorrow: #6ea8fe;
       --emo-longing: #a78bfa;
       --emo-resistance: #f27474;
@@ -63,19 +57,17 @@
       --emo-fear: #f08c70;
       --emo-serenity: #5eead4;
 
-      /* Fonts */
+      /* 폰트 및 크기 */
       --font-headline: 'Noto Sans KR', 'Instrument Sans', sans-serif;
       --font-body: 'Noto Sans KR', sans-serif;
       --font-label: 'Geist Mono', 'Noto Sans KR', monospace;
 
-      /* Type Scale (Dashboard) */
       --display-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.15rem);
       --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4rem);
       --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
       --label-size: 0.75rem;
 
-      /* Spacing Scale */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
@@ -83,12 +75,10 @@
       --space-xl: 2.25rem;
       --space-2xl: 3.5rem;
 
-      /* Shape */
       --rounded: 0.5rem;
       --rounded-lg: 0.75rem;
       --rounded-full: 9999px;
 
-      /* Aurora Effects */
       --hairline: 1px solid var(--outline-variant);
       --hairline-strong: 1px solid var(--outline);
       --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
@@ -101,7 +91,6 @@
       --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
       --focus-ring: 2px solid var(--focus);
 
-      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
@@ -158,7 +147,7 @@
       min-width: 0;
     }
 
-    /* Top Masthead */
+    /* 상단 헤더 */
     .masthead {
       background: var(--panel-gradient);
       border: var(--hairline);
@@ -246,7 +235,7 @@
       min-height: 24px;
     }
 
-    /* Buttons */
+    /* 버튼 스타일 */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -296,7 +285,7 @@
       font-size: 0.8125rem;
     }
 
-    /* Top Navigation Tab Bar */
+    /* 상단 탭 메뉴 */
     .nav-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -335,7 +324,7 @@
       border-color: var(--outline);
     }
 
-    /* Panels */
+    /* 공통 패널 */
     .panel {
       background: var(--panel-gradient);
       border: var(--hairline);
@@ -378,7 +367,6 @@
       padding: var(--space-md);
     }
 
-    /* Tab Panes */
     .tab-pane {
       display: none;
       gap: var(--space-lg);
@@ -394,7 +382,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Poem Selector Strip (F-01) */
+    /* 시 선택 리스트 */
     .selector-bar {
       display: grid;
       gap: var(--space-md);
@@ -499,7 +487,7 @@
       flex-shrink: 0;
     }
 
-    /* KPI Summary Strip */
+    /* 상단 요약 카드 */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -536,7 +524,7 @@
       color: var(--on-surface-variant);
     }
 
-    /* Main Asymmetric Workspace */
+    /* 메인 작업 레이아웃 */
     .workspace-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
@@ -549,7 +537,7 @@
       gap: var(--space-lg);
     }
 
-    /* Poem Verse Display (F-02) */
+    /* 시 원문 영역 */
     .poem-meta-row {
       display: flex;
       flex-wrap: wrap;
@@ -628,7 +616,7 @@
       opacity: 0.92;
     }
 
-    /* Interpretation Card (F-05) */
+    /* 작품 해석 영역 */
     .interp-grid {
       display: grid;
       gap: var(--space-md);
@@ -665,7 +653,7 @@
       color: var(--on-surface);
     }
 
-    /* Emotion Breakdown Cards (F-03) */
+    /* 8대 감정 비율 카드 */
     .emotion-cards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -738,7 +726,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Charts */
+    /* 차트 컨테이너 */
     .charts-pair {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -759,7 +747,7 @@
       width: 100%;
     }
 
-    /* Line-by-line table (F-04) */
+    /* 테이블 공통 */
     .table-scroll {
       overflow-x: auto;
       border: var(--hairline);
@@ -802,7 +790,7 @@
       background: var(--surface-container-low);
     }
 
-    /* Recommendations (F-09) */
+    /* 추천 작품 카드 */
     .rec-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -833,7 +821,7 @@
       gap: var(--space-xs);
     }
 
-    /* Comparison View */
+    /* 작품 비교 탭 */
     .compare-controls {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -866,7 +854,6 @@
       padding: var(--space-md) var(--space-lg);
     }
 
-    /* Heatmap (F-10) */
     .heatmap-cell {
       text-align: center;
       font-family: var(--font-label);
@@ -886,7 +873,7 @@
       color: var(--primary);
     }
 
-    /* PCA Map (F-12) */
+    /* PCA 산점도 */
     .pca-wrap {
       display: grid;
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
@@ -908,7 +895,7 @@
       height: auto;
     }
 
-    /* Generative Canvas & Prompt (F-13) */
+    /* 심상 캔버스 및 프롬프트 */
     .visual-gen-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -944,7 +931,7 @@
       white-space: pre-wrap;
     }
 
-    /* Custom Input Alerts */
+    /* 알림 배너 */
     .status-banner {
       border-radius: var(--rounded);
       padding: var(--space-sm) var(--space-md);
@@ -974,7 +961,7 @@
       display: none !important;
     }
 
-    /* Footer */
+    /* 하단 푸터 */
     .site-footer {
       border-top: var(--hairline);
       padding-top: var(--space-lg);
@@ -984,7 +971,7 @@
       font-size: 0.8125rem;
     }
 
-    /* Responsive Breakpoints */
+    /* 반응형 처리 */
     @media (max-width: 1024px) {
       .poem-rail {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1064,7 +1051,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Masthead & Navigation Tabs -->
+    <!-- 상단 헤더 및 탭 메뉴 -->
     <header class="masthead">
       <div class="masthead-top">
         <div class="masthead-title-group">
@@ -1110,9 +1097,8 @@
       </nav>
     </header>
 
-    <!-- TAB 1: Individual Poem Explorer -->
+    <!-- 탭 1: 개별 작품 분석 -->
     <main id="pane-explore" class="tab-pane active" role="tabpanel" aria-labelledby="tab-btn-explore">
-      <!-- F-01: Poem Selector Ribbon -->
       <section class="panel selector-bar" aria-label="수록 시 목록 선택">
         <div class="selector-toolbar">
           <div>
@@ -1127,7 +1113,6 @@
         <div id="poem-rail" class="poem-rail"></div>
       </section>
 
-      <!-- KPI Hero Summary -->
       <section class="kpi-grid" aria-label="선택 작품 핵심 정서 지표">
         <div class="kpi-card">
           <span class="mono-label">지배 정서 (Dominant)</span>
@@ -1151,9 +1136,7 @@
         </div>
       </section>
 
-      <!-- Asymmetric Dual-Column Workspace -->
       <div class="workspace-grid">
-        <!-- Left Column: F-02 Text + F-05 Interpretation -->
         <div class="col-stack">
           <section class="panel" aria-label="시 원문 및 시어 감정 표지">
             <div class="panel-header">
@@ -1195,7 +1178,6 @@
           </section>
         </div>
 
-        <!-- Right Column: F-03 Breakdown Cards + F-06 Radar + F-04/F-07 Line Flow + F-09 Recommendations -->
         <div class="col-stack">
           <section class="panel" aria-label="8대 감정 비율 분해">
             <div class="panel-header">
@@ -1247,7 +1229,7 @@
       </div>
     </main>
 
-    <!-- TAB 2: Side-by-Side Comparison & Global Maps (F-10, F-12) -->
+    <!-- 탭 2: 나란히 비교 및 전체 지도 -->
     <section id="pane-compare" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-compare">
       <div class="panel">
         <div class="panel-header">
@@ -1299,7 +1281,6 @@
         <div id="compare-cards-row" class="compare-columns"></div>
       </div>
 
-      <!-- F-10: Full 15x8 Comparison Heatmap -->
       <section class="panel" aria-label="전체 15편 감정 비율 비교 히트맵">
         <div class="panel-header">
           <div>
@@ -1313,7 +1294,6 @@
         </div>
       </section>
 
-      <!-- F-12: PCA 2D Emotion Map -->
       <section class="panel" aria-label="PCA 2차원 감성 지도">
         <div class="panel-header">
           <div>
@@ -1331,7 +1311,7 @@
       </section>
     </section>
 
-    <!-- TAB 3: Token-Emotion-Theme Structure & Generative Visual (F-08, F-13) -->
+    <!-- 탭 3: 시어 구조 및 정서 심상 -->
     <section id="pane-structure" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-structure">
       <section class="panel" aria-label="시어 감정 주제 연결 다이어그램">
         <div class="panel-header">
@@ -1354,7 +1334,7 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">정서 벡터 기반 심상 회화 및 프롬프트</h2>
-            <p class="panel-subtitle">외부 API 없이 작품의 8차원 감정 벡터와 연·행 리듬만으로 캔버스 추상 심상을 합성합니다.</p>
+            <p class="panel-subtitle">작품의 8차원 감정 벡터와 연·행 리듬만으로 캔버스 추상 심상을 합성합니다.</p>
           </div>
           <div class="rec-actions">
             <button type="button" class="btn btn-compact" onclick="regenerateVisualSeed()">
@@ -1374,7 +1354,7 @@
           </div>
           <div class="col-stack">
             <div class="field-group">
-              <span class="field-label">외부 이미지 모델용 정서 프롬프트 (자동 생성)</span>
+              <span class="field-label">이미지 생성용 정서 프롬프트 (자동 생성)</span>
               <div id="art-prompt-box" class="prompt-box"></div>
             </div>
             <div class="rec-actions">
@@ -1386,7 +1366,7 @@
       </section>
     </section>
 
-    <!-- TAB 4: Custom Poem Input Analyzer (F-11) -->
+    <!-- 탭 4: 직접 시 분석 -->
     <section id="pane-custom" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-custom">
       <section class="panel" aria-label="사용자 시 직접 입력 분석">
         <div class="panel-header">
@@ -1468,7 +1448,7 @@
       </div>
     </section>
 
-    <!-- Footer: Copyright & Sources (N-06) -->
+    <!-- 하단 서지 및 저작권 안내 -->
     <footer class="site-footer">
       <div>
         <strong>저작권 및 서지 안내:</strong> 본 대시보드에 수록된 15편의 시는 모두 시인의 사망 연도가 1962년 이하인 저작권 보호 기간 만료 작품입니다
@@ -1482,9 +1462,7 @@
   </div>
 
   <script>
-    /* =========================================================================
-       1. Emotion Categories (8 Dimensions) & CSS Token Bridge
-       ========================================================================= */
+    // 1. 8대 감정 범주 정의
     const EMOTIONS = [
       {
         k: 'sorrow',
@@ -1545,9 +1523,7 @@
       emo.color = getThemeColor(emo.cssVar);
     });
 
-    /* =========================================================================
-       2. Emotion Lexicon (15+ stems/words per category, curated for poetry)
-       ========================================================================= */
+    // 2. 시어 감정 사전
     const LEX = {
       sorrow: [
         `슬픔`, `슬픈`, `슬피`, `설움`, `서럽`, `눈물`, `울며`, `우는`, `우옵네다`,
@@ -1598,9 +1574,7 @@
       ]
     };
 
-    /* =========================================================================
-       3. Classic Korean Poetry Dataset (15 Poems, all poetDeath <= 1962)
-       ========================================================================= */
+    // 3. 수록 시 데이터 (15편)
     const POEMS = [
       {
         id: `azalea_field`,
@@ -1829,9 +1803,7 @@
       }
     ];
 
-    /* =========================================================================
-       4. Global State & Chart Instances
-       ========================================================================= */
+    // 4. 전역 상태 및 차트 객체
     const state = {
       activeTab: 'explore',
       selectedPoemId: POEMS[0].id,
@@ -1857,9 +1829,7 @@
       customFlow: null
     };
 
-    /* =========================================================================
-       5. Core NLP Sentiment Engine (Longest-Match Lexicon + Hybrid Vector + PCA)
-       ========================================================================= */
+    // 5. 정서 분석 및 벡터/PCA 계산 로직
     function escapeRegex(str) {
       return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
@@ -2154,9 +2124,7 @@
       };
     }
 
-    /* =========================================================================
-       6. Safe HTML & Highlight Helpers
-       ========================================================================= */
+    // 6. 문자열 이스케이프 및 하이라이트 렌더링
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -2189,9 +2157,7 @@
       return out;
     }
 
-    /* =========================================================================
-       7. Renderers for Tab 1 (Explore)
-       ========================================================================= */
+    // 7. 개별 작품 분석 화면 렌더링
     function renderPoemRail(allResults) {
       const rail = document.getElementById('poem-rail');
       if (!rail) return;
@@ -2258,7 +2224,6 @@
       const kpiSrc = document.getElementById('kpi-source');
       if (kpiSrc) kpiSrc.textContent = `몰년 ${poem.poetDeath}년 (저작권 만료) · ${poem.source}`;
 
-      // F-02 Poem Body
       const heading = document.getElementById('poem-heading');
       if (heading) heading.textContent = poem.title;
       const meta = document.getElementById('poem-meta');
@@ -2296,7 +2261,6 @@
         }).join('');
       }
 
-      // F-05 Interpretation
       const domBadge = document.getElementById('interp-dominant-badge');
       if (domBadge) domBadge.textContent = `${res.dominant.name} (${domPct}%)`;
       const keyEl = document.getElementById('interp-keyline');
@@ -2310,17 +2274,14 @@
       const textEl = document.getElementById('interp-text');
       if (textEl) textEl.textContent = poem.interp;
 
-      // F-03 Emotion Breakdown Cards
       renderEmotionCards('emotion-cards-grid', res, true);
 
-      // F-06 Radar & F-04/F-07 Flow Charts
       renderRadarChart('radar-chart', 'radar', [
         { label: poem.title, vec: res.vec, color: getThemeColor('--data-1') }
       ]);
       renderFlowChart('flow-chart', 'flow', res.lines);
       renderLineTable('line-table-wrap', res.lines);
 
-      // F-09 Cosine Similarity Top 3
       const recs = getRecommendations(res.vec, poem.id, allResults);
       renderRecommendations('rec-grid', recs, true);
     }
@@ -2430,9 +2391,7 @@
       }).join('');
     }
 
-    /* =========================================================================
-       8. Chart.js Renderers (Radar & Stacked Line Flow)
-       ========================================================================= */
+    // 8. Chart.js 차트 그리기
     function renderRadarChart(canvasId, chartKey, seriesList) {
       const canvas = document.getElementById(canvasId);
       if (!canvas || typeof Chart === 'undefined' || !canvas.getContext) return;
@@ -2559,9 +2518,7 @@
       });
     }
 
-    /* =========================================================================
-       9. Tab 2 Renderers (Compare, Heatmap F-10, PCA Map F-12)
-       ========================================================================= */
+    // 9. 비교 화면 및 히트맵 / PCA 지도
     function populatePoemSelects() {
       const ids = ['compare-select-a', 'compare-select-b', 'structure-poem-select'];
       ids.forEach(function (elId) {
@@ -2812,9 +2769,7 @@
       }
     }
 
-    /* =========================================================================
-       10. Tab 3 Renderers (Sankey F-08 & Generative Canvas F-13)
-       ========================================================================= */
+    // 10. 시어-감정-주제 다이어그램 및 심상 캔버스
     function renderSankeyDiagram(allResults) {
       const svg = document.getElementById('sankey-svg');
       const heading = document.getElementById('sankey-heading');
@@ -3016,9 +2971,7 @@ Atmospheric Korean literary ink-wash and mineral-slate nocturnal landscape inspi
       }
     }
 
-    /* =========================================================================
-       11. Tab 4 (Custom Poem Input Analyzer F-11)
-       ========================================================================= */
+    // 11. 직접 입력 시 분석기
     const CUSTOM_PRESETS = {
       lyric: `먼 산등성이에 저녁 별이 돋고\n차가운 바람이 문틈을 스치운다.\n\n그대 떠나간 빈 자리엔 아직도\n조용한 그리움과 작은 미소가 남아\n내 홀로 밤을 지새우며 봄을 기다린다.`,
       resist: `어둠의 채찍이 하늘을 내리쳐도\n불붙는 정열과 거룩한 분노는 꺼지지 않으리.\n\n빼앗긴 땅 위에서도 희망의 씨앗을 뿌려\n찬란한 그날이 오면 목놓아 부르리라.`,
@@ -3110,9 +3063,7 @@ Atmospheric Korean literary ink-wash and mineral-slate nocturnal landscape inspi
       renderRecommendations('custom-rec-grid', recs, false);
     }
 
-    /* =========================================================================
-       12. Interaction Handlers & Browser Native Download / Storage
-       ========================================================================= */
+    // 12. 이벤트 핸들러 및 초기화
     function refreshDashboard() {
       const allResults = getAllPoemResults();
       renderPoemRail(allResults);
