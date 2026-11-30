@@ -67,4 +67,177 @@ const POEMS = [
     poet: "김소월",
     year: "1924",
     text: "산에는 꽃 피네\n꽃이 피네\n갈 봄 여름 없이\n꽃이 피네\n산에\n산에\n피는 꽃은\n저만치 혼자서 피어 있네",
-    interp: "존재의 고독과 자연의 순리를 절제
+    interp: "존재의 고독과 자연의 순리를 절제된 언어로 표현한 대표 서정시입니다."
+  },
+  {
+    id: "jahwasang",
+    title: "자화상",
+    poet: "윤동주",
+    year: "1939",
+    text: "산모퉁이를 돌아 논가를 외딴 우물을 홀로 찾아가선 가만히 들여다봅니다.\n우물 속에는 달이 밝고 구름이 흐르고 하늘이 펼치고 파파란 바람이 불고 가을이 있습니다.",
+    interp: "우물 속에 비친 자신의 모습을 통해 부끄러움과 자아 화해를 고찰한 시입니다."
+  }
+];
+
+let currentPoem = POEMS[0];
+let radarChart = null;
+let flowChart = null;
+
+document.addEventListener("DOMContentLoaded", () => {
+  initSelect();
+  analyzeAndRender(currentPoem);
+  document.getElementById("btn-analyze").addEventListener("click", handleCustomInput);
+});
+
+function initSelect() {
+  const selectEl = document.getElementById("poem-select");
+  selectEl.innerHTML = POEMS.map(
+    p => `<option value="${p.id}">${p.title} (${p.poet})</option>`
+  ).join('');
+
+  selectEl.addEventListener("change", (e) => {
+    const poem = POEMS.find(p => p.id === e.target.value);
+    if (poem) {
+      currentPoem = poem;
+      analyzeAndRender(poem);
+    }
+  });
+}
+
+function analyzeText(text) {
+  const lines = text.split('\n').filter(l => l.trim().length > 0);
+  const counts = { sad: 0, love: 0, longing: 0, hate: 0, peace: 0, joy: 0, anger: 0, fear: 0 };
+  const lineFlow = [];
+
+  lines.forEach(line => {
+    const lineCount = { sad: 0, love: 0, longing: 0, hate: 0, peace: 0, joy: 0, anger: 0, fear: 0 };
+    Object.keys(LEXICON).forEach(emo => {
+      LEXICON[emo].forEach(word => {
+        if (line.includes(word)) {
+          lineCount[emo]++;
+          counts[emo]++;
+        }
+      });
+    });
+    lineFlow.push(lineCount);
+  });
+
+  const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
+  const ratios = {};
+  Object.keys(counts).forEach(k => {
+    ratios[k] = Math.round((counts[k] / total) * 100);
+  });
+
+  const dominant = Object.keys(ratios).reduce((a, b) => (ratios[a] > ratios[b] ? a : b));
+  return { counts, ratios, dominant, lineFlow };
+}
+
+function analyzeAndRender(poem) {
+  const res = analyzeText(poem.text);
+
+  document.getElementById("poem-title").innerText = poem.title;
+  document.getElementById("poem-meta").innerText = `${poem.poet} · ${poem.year}년`;
+  document.getElementById("poem-body").innerText = poem.text;
+  document.getElementById("poem-interp").innerText = poem.interp;
+
+  const dom = EMOTIONS[res.dominant];
+  document.getElementById("dominant-emotion").innerHTML =
+    `주요 정서: <span style="color:${dom.color}">${dom.name} (${res.ratios[res.dominant]}%)</span>`;
+
+  document.getElementById("emotion-ratios").innerHTML = Object.keys(EMOTIONS)
+    .map(k => `<div>${EMOTIONS[k].name}: ${res.ratios[k]}%</div>`)
+    .join('');
+
+  renderCharts(res);
+  renderRecommendations(poem);
+}
+
+function renderCharts(res) {
+  const labels = Object.keys(EMOTIONS).map(k => EMOTIONS[k].name);
+  const dataVals = Object.keys(EMOTIONS).map(k => res.ratios[k]);
+
+  if (radarChart) radarChart.destroy();
+  radarChart = new Chart(document.getElementById("radarChart"), {
+    type: 'radar',
+    data: {
+      labels,
+      datasets: [{
+        label: '정서 비율 (%)',
+        data: dataVals,
+        backgroundColor: 'rgba(56, 189, 248, 0.2)',
+        borderColor: '#38BDF8'
+      }]
+    },
+    options: {
+      scales: {
+        r: {
+          grid: { color: '#334155' },
+          ticks: { display: false }
+        }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  if (flowChart) flowChart.destroy();
+  flowChart = new Chart(document.getElementById("flowChart"), {
+    type: 'bar',
+    data: {
+      labels: res.lineFlow.map((_, i) => `${i + 1}행`),
+      datasets: [{
+        label: '감정 키워드 수',
+        data: res.lineFlow.map(l => Object.values(l).reduce((a, b) => a + b, 0)),
+        backgroundColor: '#F43F5E'
+      }]
+    },
+    options: {
+      scales: {
+        x: { grid: { color: '#334155' } },
+        y: { grid: { color: '#334155' }, ticks: { stepSize: 1 } }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+
+function renderRecommendations(current) {
+  const recs = POEMS.filter(p => p.id !== current.id).slice(0, 3);
+  document.getElementById("recommendations").innerHTML = recs
+    .map(r => `
+      <div class="rec-item" onclick="selectPoemById('${r.id}')">
+        <strong>${r.title}</strong>
+        <div>${r.poet}</div>
+      </div>
+    `)
+    .join('');
+}
+
+function selectPoemById(id) {
+  const poem = POEMS.find(p => p.id === id);
+  if (poem) {
+    currentPoem = poem;
+    document.getElementById("poem-select").value = id;
+    analyzeAndRender(poem);
+  }
+}
+
+function handleCustomInput() {
+  const title = document.getElementById("custom-title").value || "사용자 분석 시";
+  const text = document.getElementById("custom-text").value;
+
+  if (!text.trim()) {
+    alert("시 본문을 입력해 주세요.");
+    return;
+  }
+
+  const customPoem = {
+    id: "custom",
+    title,
+    poet: "직접 입력",
+    year: "2026",
+    text,
+    interp: "직접 입력하신 시의 감정 분석 결과입니다."
+  };
+
+  analyzeAndRender(customPoem);
+}
