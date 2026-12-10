@@ -467,7 +467,6 @@
           } catch (e) {}
         }
 
-        // Pure 2D Canvas fallback if Chart.js is slow/blocked
         const ctx = el.getContext("2d");
         const w = el.width, h = el.height;
         ctx.clearRect(0, 0, w, h);
@@ -607,8 +606,7 @@
           "- Russell 2D 좌표: Valence=" + st.valence.toFixed(2) + ", Arousal=" + st.arousal.toFixed(2),
           "- 언어-비언어 불일치: " + (st.isIncongruent ? "감지됨 (" + st.incongruenceReason + ")" : "정상 일치"),
           "- 적용 페르소나: " + persona
-        ].join("
-");
+        ].join("\n");
       }
 
       function updateAllUI() {
@@ -725,7 +723,7 @@
 
         if (st.valence < -0.25 && hasPositiveText) {
           st.isIncongruent = true;
-          st.incongruenceReason = "표정은 '" + st.emotionLabel + "'(V:" + st.valence.toFixed(2) + ")인데 "" + userText + ""라고 답해 내면의 부담이 감지되었습니다.";
+          st.incongruenceReason = "표정은 '" + st.emotionLabel + "'(V:" + st.valence.toFixed(2) + ")인데 \"" + userText + "\"라고 답해 내면의 부담이 감지되었습니다.";
         } else if (st.valence > 0.35 && hasNegativeText) {
           st.isIncongruent = true;
           st.incongruenceReason = "밝은 표정과 달리 부정적 정서 언어가 입력되어 방어적 미소(불일치)가 감지되었습니다.";
@@ -754,8 +752,7 @@
             const data = await res.json();
             const reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
             if (reply) {
-              appendChatMessage("ai", reply.split("
-").join("<br/>"), st.isIncongruent ? "🎭 언어-비언어 불일치 심층 공감" : "");
+              appendChatMessage("ai", reply.split("\n").join("<br/>"), st.isIncongruent ? "🎭 언어-비언어 불일치 심층 공감" : "");
               return;
             }
           } catch (e) {}
@@ -844,17 +841,9 @@
       window.runAffectiveTool = function(tool) {
         if (tool === "poem") {
           const poems = {
-            sad: "비 젖은 창가에도
-어김없이 아침은 번지고,
-오늘 흘린 조용한 한숨은
-내일의 단단한 뿌리가 됩니다.",
-            anxious: "거센 바람이 불어도
-깊은 호수의 바닥은 흔들리지 않듯,
-잠시 숨을 고르는 이 순간
-당신은 이미 충분히 잘하고 있습니다.",
-            calm: "고요한 오후의 햇살처럼
-지금 머무는 이 평온한 온도가
-당신의 하루 끝까지 다정히 머물기를."
+            sad: "비 젖은 창가에도\n어김없이 아침은 번지고,\n오늘 흘린 조용한 한숨은\n내일의 단단한 뿌리가 됩니다.",
+            anxious: "거센 바람이 불어도\n깊은 호수의 바닥은 흔들리지 않듯,\n잠시 숨을 고르는 이 순간\n당신은 이미 충분히 잘하고 있습니다.",
+            calm: "고요한 오후의 햇살처럼\n지금 머무는 이 평온한 온도가\n당신의 하루 끝까지 다정히 머물기를."
           };
           const selected = poems[st.currentEmotion] || poems.calm;
           appendChatMessage("ai", '<div class="font-serif-kr bg-white/80 p-3 rounded-xl border border-[#DCD6C8] text-[#1E1D1B] whitespace-pre-line">' + selected + '</div>', "📜 감정 맞춤 즉석 위로 시");
@@ -917,12 +906,8 @@
         const startV = st.timeline.valence[0] != null ? st.timeline.valence[0] : 0;
         document.getElementById("receiptShift").textContent = "V: " + (startV >= 0 ? "+" : "") + startV.toFixed(2) + " → " + (st.valence >= 0 ? "+" : "") + st.valence.toFixed(2);
         document.getElementById("receiptPoem").textContent = st.valence < 0
-          ? "서두르지 않아도 괜찮아,
-구름 뒤의 해는 사라진 적이 없으니
-오늘의 마음 온도도 곧 따스해질 거야."
-          : "잔잔한 물결 위에 빛이 머물듯
-지금 당신의 표정 속에 피어난 평온이
-오래도록 다정한 힘이 되어주길.";
+          ? "서두르지 않아도 괜찮아,\n구름 뒤의 해는 사라진 적이 없으니\n오늘의 마음 온도도 곧 따스해질 거야."
+          : "잔잔한 물결 위에 빛이 머물듯\n지금 당신의 표정 속에 피어난 평온이\n오래도록 다정한 힘이 되어주길.";
         document.getElementById("receiptModal").classList.remove("hidden");
       };
 
@@ -951,7 +936,6 @@
           badge.textContent = "실시간 웹캠 활성";
           notice.textContent = "웹캠 영상이 연결되었습니다. 좌측 상단 표정 분석을 시작합니다.";
 
-          // Draw live camera frame to canvas continuously
           function drawVideoFrame() {
             if (st.mode !== "webcam") return;
             const canvas = document.getElementById("overlayCanvas");
